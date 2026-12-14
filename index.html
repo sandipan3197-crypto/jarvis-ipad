@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JARVIS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>JARVIS</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">J</div><div><div class="brand-name">J.A.R.V.I.S.</div><div class="brand-sub">PERSONAL INTELLIGENCE SYSTEM</div></div></div>
+    <div class="status"><span class="pulse"></span><span id="systemStatus">LOCAL CORE ONLINE</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">WELCOME BACK</div>
+      <h1>At your service.</h1>
+      <p class="muted">Your command centre is ready. What would you like to do?</p>
+      <div class="reactor-wrap"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="reactor"><div class="reactor-core"></div></div></div>
+      <div class="listening" id="listeningLabel">SYSTEM STANDBY</div>
+    </section>
+    <section class="command-panel">
+      <div class="panel-heading"><span>COMMAND INTERFACE</span><span class="tiny">TEXT / VOICE</span></div>
+      <div class="input-row"><input id="commandInput" autocomplete="off" placeholder="Ask JARVIS or enter a command…" aria-label="Command"><button id="sendBtn" class="send" aria-label="Send command">➤</button><button id="micBtn" class="mic" aria-label="Start voice input">🎙</button></div>
+      <div class="hint">Try: “What can you do?”, “Open legal workspace”, “Create a reminder”</div>
+    </section>
+    <section class="quick-grid">
+      <button class="quick" data-command="Give me my daily briefing"><span>◷</span><b>Daily briefing</b><small>Plan the day</small></button>
+      <button class="quick" data-command="Open legal workspace"><span>⚖</span><b>Legal workspace</b><small>Advocacy tools</small></button>
+      <button class="quick" data-command="Show my tasks"><span>☷</span><b>Tasks</b><small>Personal actions</small></button>
+      <button class="quick" data-command="Help"><span>⌘</span><b>Capabilities</b><small>Command guide</small></button>
+    </section>
+    <section class="conversation-panel">
+      <div class="panel-heading"><span>ACTIVITY</span><button id="clearBtn" class="clear">CLEAR</button></div>
+      <div id="messages" class="messages" aria-live="polite"><div class="message assistant"><div class="avatar">J</div><div><div class="speaker">JARVIS</div><p>Local core initialized. I can respond to built-in commands. Connect an AI provider and Shortcuts to unlock the full assistant.</p></div></div></div>
+    </section>
+    <footer>JARVIS PERSONAL ASSISTANT <span>BUILD 0.1 · LOCAL PROTOTYPE</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
