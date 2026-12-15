@@ -10,7 +10,29 @@ const listening = $("listeningLabel");
 
 const API_BASE_URL = window.JARVIS_CONFIG?.API_BASE_URL;
 
-let conversation = [];
+const MEMORY_KEY = "jarvis_conversation_v1";
+
+function loadConversation() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MEMORY_KEY));
+    return Array.isArray(saved) ? saved.slice(-20) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveConversation() {
+  try {
+    localStorage.setItem(
+      MEMORY_KEY,
+      JSON.stringify(conversation.slice(-20))
+    );
+  } catch (error) {
+    console.error("Memory save failed:", error);
+  }
+}
+
+let conversation = loadConversation();
 let isBusy = false;
 
 function addMessage(text, who = "assistant") {
@@ -65,6 +87,7 @@ async function respond(raw) {
     role: "user",
     content: question
   });
+  saveConversation();
 
   input.value = "";
   isBusy = true;
@@ -97,6 +120,7 @@ async function respond(raw) {
       role: "assistant",
       content: data.reply
     });
+    saveConversation();
 
     addMessage(data.reply);
     speak(data.reply);
@@ -145,6 +169,7 @@ document.querySelectorAll("[data-command]").forEach((button) => {
 // Clear conversation
 $("clearBtn").addEventListener("click", () => {
   conversation = [];
+  localStorage.removeItem(MEMORY_KEY);
   messages.innerHTML = "";
 
   if (window.speechSynthesis) {
@@ -206,7 +231,19 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(console.error);
   });
 }
+// Restore saved conversation when JARVIS opens
+if (conversation.length > 0) {
+  conversation.forEach((message) => {
+    addMessage(
+      message.content,
+      message.role === "assistant" ? "assistant" : "user"
+    );
+  });
 
+  status.textContent = "MEMORY RESTORED";
+} else {
+  addMessage("Hello. JARVIS memory is online. How can I help you?");
+}
 status.textContent = API_BASE_URL
   ? "AI CORE READY"
   : "CONFIGURATION MISSING";
